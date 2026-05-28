@@ -1,0 +1,538 @@
+/* ===== 全局样式 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  background: #f0f2f5;
+  color: #333;
+  min-height: 100vh;
+}
+
+/* ===== 顶部导航 ===== */
+.header {
+  background: #fff;
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.tab {
+  padding: 8px 20px;
+  border: none;
+  background: #f0f2f5;
+  border-radius: 20px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab:hover {
+  background: #e0e3e8;
+}
+
+.tab.active {
+  background: #4f46e5;
+  color: #fff;
+}
+
+/* ===== 内容区 ===== */
+.tab-content {
+  display: none;
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0 24px;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* ===== 日记布局 ===== */
+.diary-layout,
+.checkin-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+  height: calc(100vh - 130px);
+}
+
+/* ===== 左侧边栏 ===== */
+.diary-sidebar,
+.checkin-sidebar {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.sidebar-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-input:focus {
+  border-color: #4f46e5;
+}
+
+/* ===== 按钮 ===== */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-primary {
+  background: #4f46e5;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #4338ca;
+}
+
+.btn-danger {
+  background: #fff;
+  color: #e53e3e;
+  border: 1px solid #e53e3e;
+}
+
+.btn-danger:hover {
+  background: #e53e3e;
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #f0f2f5;
+  color: #666;
+}
+
+.btn-secondary:hover {
+  background: #e0e3e8;
+}
+
+.btn-checkin {
+  background: #10b981;
+  color: #fff;
+  font-size: 16px;
+  padding: 12px 24px;
+}
+
+.btn-checkin:hover {
+  background: #059669;
+}
+
+.btn-checkin.done {
+  background: #d1d5db;
+  cursor: default;
+}
+
+.btn-sm {
+  padding: 6px 14px;
+  font-size: 13px;
+  margin-top: auto;
+}
+
+/* ===== 日记列表 ===== */
+.diary-list,
+.habit-list {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.diary-item {
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 6px;
+  transition: background 0.15s;
+  border: 2px solid transparent;
+}
+
+.diary-item:hover {
+  background: #f5f5ff;
+}
+
+.diary-item.active {
+  background: #eef2ff;
+  border-color: #4f46e5;
+}
+
+.diary-item-date {
+  font-size: 12px;
+  color: #999;
+}
+
+.diary-item-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 4px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.diary-item-preview {
+  font-size: 13px;
+  color: #888;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ===== 日记编辑器 ===== */
+.diary-editor,
+.checkin-detail {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  overflow-y: auto;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.editor-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #bbb;
+  font-size: 16px;
+}
+
+.editor-form {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 16px;
+}
+
+.editor-title {
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-bottom: 2px solid #e0e0e0;
+  font-size: 20px;
+  font-weight: 600;
+  outline: none;
+}
+
+.editor-title:focus {
+  border-color: #4f46e5;
+}
+
+.editor-date-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.editor-date {
+  padding: 6px 10px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+}
+
+.editor-content {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 15px;
+  resize: vertical;
+  outline: none;
+  flex: 1;
+  font-family: inherit;
+  line-height: 1.8;
+}
+
+.editor-content:focus {
+  border-color: #4f46e5;
+}
+
+.editor-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* ===== 习惯列表 ===== */
+.habit-item {
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 6px;
+  transition: background 0.15s;
+  border: 2px solid transparent;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.habit-item:hover {
+  background: #f5f5ff;
+}
+
+.habit-item.active {
+  background: #eef2ff;
+  border-color: #4f46e5;
+}
+
+.habit-item-icon {
+  font-size: 24px;
+}
+
+.habit-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.habit-item-name {
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.habit-item-streak {
+  font-size: 12px;
+  color: #f59e0b;
+}
+
+.habit-item-today {
+  font-size: 18px;
+  opacity: 0.5;
+}
+
+.habit-item-today.checked {
+  opacity: 1;
+}
+
+/* ===== 习惯详情 ===== */
+.habit-detail-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 20px;
+}
+
+.habit-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.habit-icon-large {
+  font-size: 48px;
+}
+
+.habit-header h2 {
+  font-size: 22px;
+}
+
+.habit-streak {
+  color: #f59e0b;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.habit-stats {
+  display: flex;
+  gap: 16px;
+}
+
+.stat-card {
+  background: #f8f9ff;
+  border-radius: 10px;
+  padding: 16px 24px;
+  text-align: center;
+  flex: 1;
+}
+
+.stat-num {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  color: #4f46e5;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: #999;
+  margin-top: 4px;
+  display: block;
+}
+
+/* ===== 打卡日历 ===== */
+.calendar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cal-day {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  cursor: default;
+  background: #f0f2f5;
+  position: relative;
+}
+
+.cal-day.checked {
+  background: #10b981;
+  color: #fff;
+}
+
+.cal-day.today {
+  border: 2px solid #4f46e5;
+}
+
+.cal-day.future {
+  background: #fafafa;
+  color: #ddd;
+}
+
+.cal-header {
+  width: 32px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #999;
+}
+
+/* ===== 弹窗 ===== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px;
+  width: 400px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+.modal h3 {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+.modal-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  margin-bottom: 16px;
+}
+
+.modal-input:focus {
+  border-color: #4f46e5;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+/* ===== 图标选择器 ===== */
+.icon-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.icon-option {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.15s;
+}
+
+.icon-option:hover {
+  background: #f0f2f5;
+}
+
+.icon-option.selected {
+  border-color: #4f46e5;
+  background: #eef2ff;
+}
+
+/* ===== 空状态 ===== */
+.empty-hint {
+  text-align: center;
+  color: #bbb;
+  font-size: 14px;
+  padding: 40px 0;
+}
